@@ -27,11 +27,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentPath = window.location.pathname;
   const navLinks = document.querySelectorAll('.nav-links a');
   navLinks.forEach(link => {
-    // Exact match or match without .html or match root
-    const href = link.getAttribute('href');
-    if (href === currentPath || 
-       (currentPath === '/' && (href === '/index.html' || href === '/index-en.html')) ||
-       (currentPath.endsWith('/') && href.startsWith(currentPath))) {
+    let href = link.getAttribute('href');
+    if (href.startsWith('./')) {
+      href = href.substring(1); // turn ./index.html into /index.html for simple endsWith matching
+    }
+    if (!href.startsWith('/')) {
+      href = '/' + href;
+    }
+    
+    if (currentPath.endsWith(href) || 
+       (currentPath.endsWith('/') && (href === '/index.html' || href === '/index-en.html'))) {
       link.classList.add('active');
     }
   });
